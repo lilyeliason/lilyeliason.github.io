@@ -1,4 +1,4 @@
 # lilykeliason.github.io
 Personal Website Sample
 
-View at: lilykeliason.github.io
+View at: http://lilykeliason.github.io
