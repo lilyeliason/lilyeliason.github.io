@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lily Eliason</title>
+<meta name="description" content="Statistics student interested in using data to understand the world a little better!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Colors and fonts: change these to restyle the whole site ===== */
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --rule: #e6e6e6;
+    --blue: #1d4ed8;
+    --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+    --headline: clamp(2.4rem, 6vw, 3.2rem);
+    --nav-h: 72px;
+    --max: 1600px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--serif);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { flex: 1; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 clamp(28px, 6vw, 96px); }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    height: var(--nav-h);
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .name { text-decoration: none; font-size: 1.15rem; transition: color .2s; }
+  .name:hover { color: var(--blue); }
+  .menu { list-style: none; display: flex; gap: 32px; align-items: center; }
+  .tab { text-decoration: none; font-size: 1.02rem; color: var(--muted); transition: color .2s; }
+  .tab:hover, .tab.active { color: var(--blue); }
+
+
+  @media (max-width: 720px) {
+    body { font-size: 19px; }
+    .menu { gap: 18px; }
+    .tab { font-size: 0.95rem; }
+  }
+  @media (max-width: 480px) {
+    .nav { height: auto; }
+    .nav .wrap { flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 14px; padding-bottom: 14px; }
+    .menu { gap: 16px; flex-wrap: wrap; }
+  }
+
+  /* Pages */
+  .view { display: none; padding: 96px 0 110px; }
+  .view.active { display: block; animation: fade .4s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Every page headline uses the same size */
+  .headline { font-weight: 400; font-size: var(--headline); line-height: 1.15; margin-bottom: 36px; }
+  p { margin-bottom: 18px; max-width: 720px; }
+  .tagline { max-width: none; }
+  .tagline { font-size: 1.05rem; white-space: nowrap; }
+  @media (max-width: 860px) { .tagline { white-space: normal; } }
+
+  /* Profile photo: save your photo as profile.jpg next to index.html */
+  .photo {
+    width: 220px; height: 220px;
+    object-fit: cover; display: block; margin-bottom: 32px;
+    background: #f1f1ef;
+  }
+
+  /* Blue links */
+  .links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
+  .links a, p a { color: var(--blue); text-decoration: none; }
+  p a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .links a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .links a:hover { text-decoration-thickness: 2px; }
+
+  /* Project list */
+  .plist { list-style: none; }
+  .plist a { display: block; padding: 10px 0; text-decoration: none; font-size: 1.45rem; transition: color .2s; }
+  .plist a:hover { color: var(--blue); }
+
+  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 0.95rem; margin-bottom: 36px; transition: color .2s; }
+  .back:hover { color: var(--blue); }
+  .soon { color: #a3a3a3; font-style: italic; }
+
+  /* Photography grid */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+  .gallery .soon { grid-column: 1 / -1; }
+  .gallery img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #f1f1ef;
+    cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+  .gallery img:nth-child(odd):hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 14px 28px rgba(0,0,0,.14); }
+  .gallery img:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); box-shadow: 0 14px 28px rgba(0,0,0,.14); }
+
+  /* Enlarged photo view */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(255,255,255,0.97);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 24px; opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  .lightbox img {
+    max-width: 92vw; max-height: 80vh; object-fit: contain; display: block;
+    transform: scale(.96); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    cursor: zoom-out;
+  }
+  .lightbox.open img { transform: scale(1); }
+  .lightbox .cap { margin-top: 16px; color: var(--muted); font-style: italic; font-size: 0.95rem; min-height: 1.4em; text-align: center; }
+  .lightbox button {
+    position: absolute; background: none; border: 0; cursor: pointer;
+    font: inherit; font-size: 1rem; color: var(--muted); padding: 12px; transition: color .2s;
+  }
+  .lightbox button:hover { color: var(--blue); }
+  .lb-close { top: 18px; right: 22px; }
+  .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); font-size: 1.6rem !important; }
+  .lb-next { right: 12px; top: 50%; transform: translateY(-50%); font-size: 1.6rem !important; }
+  @media (max-width: 720px) { .lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; } }
+  @media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+
+  :focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ===== Top navigation ===== -->
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#home" class="name">Lily Eliason</a>
+    <ul class="menu" id="menu">
+      <li><a href="#home" class="tab" data-tab="home">Home</a></li>
+      <li><a href="#projects" class="tab" data-tab="projects">Projects</a></li>
+      <li><a href="#photography" class="tab" data-tab="photography">Photography</a></li>
+      <li><a href="#contact" class="tab" data-tab="contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ===== HOME ===== -->
+  <section class="view" id="view-home">
+    <div class="wrap">
+      <img class="photo" src="profile.jpg" alt="Lily Eliason" onerror="this.removeAttribute('src')">
+      <h1 class="headline">Lily Eliason</h1>
+      <p class="tagline">Statistics student interested in using data to understand the world a little better!</p>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS LIST ===== -->
+  <section class="view" id="view-projects">
+    <div class="wrap">
+      <h1 class="headline">Projects</h1>
+      <ul class="plist">
+        <li><a href="#project/antarctic">Interactive Antarctic Predictions</a></li>
+        <li><a href="#project/spotify">Spotify Streaming Over Time</a></li>
+        <li><a href="#project/drinks">Recording Every Drink I Had in a Year</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT: Antarctic ===== -->
+  <section class="view" id="view-project-antarctic">
+    <div class="wrap">
+      <a href="#projects" class="back">&larr; Projects</a>
+      <h1 class="headline">Interactive Antarctic Predictions</h1>
+      <p class="soon">Coming soon.</p>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT: Spotify ===== -->
+  <section class="view" id="view-project-spotify">
+    <div class="wrap">
+      <a href="#projects" class="back">&larr; Projects</a>
+      <h1 class="headline">Spotify Streaming Over Time</h1>
+      <p class="soon">Coming soon.</p>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT: Drinks ===== -->
+  <section class="view" id="view-project-drinks">
+    <div class="wrap">
+      <a href="#projects" class="back">&larr; Projects</a>
+      <h1 class="headline">Recording Every Drink I Had in a Year</h1>
+      <p class="soon">Coming soon.</p>
+    </div>
+  </section>
+
+  <!-- ===== PHOTOGRAPHY =====
+       To add a photo: put the image file in the photo_wall folder and add a line like
+       <img src="photo_wall/50_.jpeg" alt="Film photograph" loading="lazy" data-caption="Your caption here"> inside the gallery div.
+       Captions: type the caption between the quotes after data-caption. It shows under the photo when it's clicked.
+       The wall shuffles into a new random order every time the page loads. -->
+  <section class="view" id="view-photography">
+    <div class="wrap">
+      <h1 class="headline">Photography</h1>
+      <div class="gallery">
+        <img src="photo_wall/43_.jpeg" alt="Friends on Mont Blanc, June 2025" loading="lazy" data-caption="Friends on Mont Blanc, June 2025">
+        <img src="photo_wall/30_.jpeg" alt="Hiking in Vernal, February 2025" loading="lazy" data-caption="Hiking in Vernal, February 2025">
+        <img src="photo_wall/49_.jpeg" alt="Scuba Diver cleaning an aquarium tank, October 2025" loading="lazy" data-caption="Scuba Diver cleaning an aquarium tank, October 2025">
+        <img src="photo_wall/29_.jpeg" alt="Film photograph" loading="lazy" data-caption="">
+        <img src="photo_wall/20_.jpeg" alt="Jacob at Red Pine Lake, September 2025" loading="lazy" data-caption="Jacob at Red Pine Lake, September 2025">
+        <img src="photo_wall/34_.jpeg" alt="Fireworks on the Potomac, July 2026" loading="lazy" data-caption="Fireworks on the Potomac, July 2026">
+        <img src="photo_wall/25_.jpeg" alt="Ice cream party, August 2025" loading="lazy" data-caption="Ice cream party, August 2025">
+        <img src="photo_wall/33_.jpeg" alt="Maya, Katie, and Rachel in Vernal, Utah, February 2025" loading="lazy" data-caption="Maya, Katie, and Rachel in Vernal, Utah, February 2025">
+        <img src="photo_wall/27_.jpeg" alt="Fire in South Fork Canyon, April 2025" loading="lazy" data-caption="Fire in South Fork Canyon, April 2025">
+        <img src="photo_wall/2_.jpeg" alt="Calves at the Mountain Valley Stampede Rodeo in Heber, Utah, July 2025" loading="lazy" data-caption="Calves at the Mountain Valley Stampede Rodeo in Heber, Utah, July 2025">
+        <img src="photo_wall/35_.jpeg" alt="Sydney and Fer at Huntington Beach, March 2026" loading="lazy" data-caption="Sydney and Fer at Huntington Beach, March 2026">
+        <img src="photo_wall/15_.jpeg" alt="Luke at the Carillon, April 2025" loading="lazy" data-caption="Luke at the Carillon, April 2025">
+        <img src="photo_wall/1_.jpeg" alt="Produce market in Seattle, Washington, August 2024" loading="lazy" data-caption="Produce market in Seattle, Washington, August 2024">
+        <img src="photo_wall/36_.jpeg" alt="Luke at Huntington Beach, March 2026" loading="lazy" data-caption="Luke at Huntington Beach, March 2026">
+        <img src="photo_wall/6_.jpeg" alt="Tate McRae at the Delta Center, October 2025" loading="lazy" data-caption="Tate McRae at the Delta Center, October 2025">
+        <img src="photo_wall/9_.jpeg" alt="View from my room in Courmayeur, Italy, June 2025" loading="lazy" data-caption="View from my room in Courmayeur, Italy, June 2025">
+        <img src="photo_wall/21_.jpeg" alt="Clara, Bennet, and Phil in Bergen, Norway, July 2025" loading="lazy" data-caption="Clara, Bennet, and Phil in Bergen, Norway, July 2025">
+        <img src="photo_wall/31_.jpeg" alt="Ella and Olivia at La Mirada Masjid, March 2026" loading="lazy" data-caption="Ella and Olivia at La Mirada Masjid, March 2026">
+        <img src="photo_wall/24_.jpeg" alt="Crane by the Kennedy Center, July 2026" loading="lazy" data-caption="Crane by the Kennedy Center, July 2026">
+        <img src="photo_wall/11_.jpeg" alt="Bison at the Great Salt Lake, September 2025" loading="lazy" data-caption="Bison at the Great Salt Lake, September 2025">
+        <img src="photo_wall/13_.jpeg" alt="Georgetown University, May 2026" loading="lazy" data-caption="Georgetown University, May 2026">
+        <img src="photo_wall/48_.jpeg" alt="Mom and Dad at Alma Gallery, December 2025" loading="lazy" data-caption="Mom and Dad at Alma Gallery, December 2025">
+        <img src="photo_wall/19_.jpeg" alt="Friends on Mont Blanc, June 2025" loading="lazy" data-caption="Friends on Mont Blanc, June 2025">
+        <img src="photo_wall/44_.jpeg" alt="Birch trees on Pfeifferhorn, September 2025" loading="lazy" data-caption="Birch trees on Pfeifferhorn, September 2025">
+        <img src="photo_wall/50_.jpeg" alt="Mount Timpanogos, August 2023" loading="lazy" data-caption="Mount Timpanogos, August 2023">
+        <img src="photo_wall/51_.jpeg" alt="Zach at Coronado Beach, June 2024" loading="lazy" data-caption="Zach at Coronado Beach, June 2024">
+        <img src="photo_wall/52_.jpeg" alt="Mom and Dad overlooking the water in San Diego, June 2024" loading="lazy" data-caption="Mom and Dad overlooking the water in San Diego, June 2024">
+        <img src="photo_wall/53_.jpeg" alt="View of San Diego Marina, June 2024" loading="lazy" data-caption="View of San Diego Marina, June 2024">
+        <img src="photo_wall/54_.jpeg" alt="Family in Capitol Reef, June 2024" loading="lazy" data-caption="Family in Capitol Reef, June 2024">
+        <img src="photo_wall/55_.jpeg" alt="Man and his dog on Mount Timpanogos" loading="lazy" data-caption="Man and his dog on Mount Timpanogos">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT (resume + contact) ===== -->
+  <section class="view" id="view-contact">
+    <div class="wrap">
+      <h1 class="headline">Contact</h1>
+      <p>My full resume is available for download as a PDF.</p>
+      <div class="links" style="margin: 0 0 40px;">
+        <a href="Eliason_Lily_Resume.pdf" download>Download resume</a>
+      </div>
+      <p>Contact me at <a href="mailto:eliasonlily1@gmail.com">eliasonlily1@gmail.com</a>.</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/lily-eliason/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/lilyeliason" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ===== Enlarged photo view (opens when a photo is clicked) ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lb-close" id="lbClose" aria-label="Close">Close</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous photo">&larr;</button>
+  <img id="lbImg" alt="">
+  <p class="cap" id="lbCap"></p>
+  <button class="lb-next" id="lbNext" aria-label="Next photo">&rarr;</button>
+</div>
+
+<script>
+(function () {
+  const tabs = document.querySelectorAll('.tab[data-tab]');
+
+
+  // Shows one page at a time based on the link after the # in the address bar
+  function route() {
+    const hash = location.hash.slice(1) || 'home';
+    let id, tab;
+    if (hash.startsWith('project/')) { id = 'view-project-' + hash.split('/')[1]; tab = 'projects'; }
+    else { id = 'view-' + hash; tab = hash; }
+    let view = document.getElementById(id);
+    if (!view) { view = document.getElementById('view-home'); tab = 'home'; }
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    view.classList.add('active');
+    tabs.forEach(t => {
+      const on = t.dataset.tab === tab;
+      t.classList.toggle('active', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ----- Photo wall: shuffle on every load, hover lift, click to enlarge ----- */
+  const gallery = document.querySelector('.gallery');
+  if (gallery) {
+    const photos = Array.from(gallery.querySelectorAll('img'));
+    for (let i = photos.length - 1; i > 0; i--) {          // shuffle
+      const j = Math.floor(Math.random() * (i + 1));
+      [photos[i], photos[j]] = [photos[j], photos[i]];
+    }
+    photos.forEach(p => gallery.appendChild(p));
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    let current = 0;
+
+    function show(i) {
+      current = (i + photos.length) % photos.length;
+      const p = photos[current];
+      lbImg.src = p.src;
+      lbImg.alt = p.alt;
+      lbCap.textContent = p.dataset.caption || '';
+    }
+    function open(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+
+    photos.forEach((p, i) => p.addEventListener('click', () => open(i)));
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); show(current - 1); });
+    document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); show(current + 1); });
+    lb.addEventListener('click', e => { if (e.target === lb || e.target === lbImg) close(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    window.addEventListener('hashchange', close);
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
