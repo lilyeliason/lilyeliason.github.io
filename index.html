@@ -101,6 +101,35 @@
   .back:hover { color: var(--blue); }
   .soon { color: #a3a3a3; font-style: italic; }
 
+
+  /* Research list: cover thumbnail beside label, title, caption */
+  .rlist { list-style: none; }
+  .rrow { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 18px 0; text-decoration: none; }
+  .rrow img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #f1f1ef; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .rrow:hover img { transform: translateY(-3px); }
+  .rrow .t { display: block; font-size: 1.35rem; line-height: 1.3; transition: color .2s; }
+  .rrow:hover .t { color: var(--blue); }
+  .rrow .m { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+  .label { display: block; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  @media (max-width: 720px) { .rrow { grid-template-columns: 1fr; gap: 12px; } }
+
+  /* Research detail pages */
+  .r-title { max-width: 900px; }
+  .cover { display: block; max-width: 820px; margin: 8px 0 0; }
+  .cover img { width: 100%; display: block; border: 1px solid var(--rule); }
+  .stats { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 56px 0 8px; }
+  .stat .n { display: block; font-size: 2.6rem; line-height: 1; }
+  .stat .l { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 6px; max-width: 170px; }
+  .facts { display: grid; grid-template-columns: 140px 1fr; gap: 22px 32px; margin-top: 48px; max-width: 900px; }
+  .facts dt { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 5px; }
+  .facts dd { margin: 0; }
+  .facts ul { padding-left: 1.1em; }
+  .facts li { margin-bottom: 8px; }
+  @media (max-width: 720px) { .facts { grid-template-columns: 1fr; gap: 4px; } .facts dd { margin-bottom: 18px; } }
+
+  /* Personal projects group labels */
+  .group { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 28px 0 4px; }
+
   /* Photography grid */
   .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
   .gallery .soon { grid-column: 1 / -1; }
@@ -170,62 +199,100 @@
   <section class="view" id="view-research">
     <div class="wrap">
       <h1 class="headline">Research</h1>
-      <ul class="plist">
-        <li><a href="#research/gsa"><span class="t">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</span><span class="m">Poster, GSA Connects 2026 &middot; May 2026 to present</span></a></li>
-        <li><a href="#research/src2026"><span class="t">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</span><span class="m">Oral presentation, BYU Student Research Conference &middot; June 2025 to May 2026</span></a></li>
-        <li><a href="#research/gsl"><span class="t">Assessing Sediment Characteristics and Metal Mobilization Risks in the Great Salt Lake</span><span class="m">Oral presentation, BYU Student Research Conference &middot; January 2025 to March 2025</span></a></li>
-        <li><a href="#research/birds"><span class="t">Examining the Relationship Between Hydrological Fluctuations of the Great Salt Lake and Migratory Bird Populations</span><span class="m">AP Research &middot; August 2023 to May 2024</span></a></li>
-        <li><a href="#research/antarctic"><span class="t">Interactive Antarctic Predictions</span></a></li>
+      <ul class="rlist">
+        <li><a href="#research/gsa" class="rrow">
+          <img src="research/covers/gsa.jpg" alt="" loading="lazy">
+          <span><span class="label">GSA Connects 2026 &middot; Poster</span><span class="t">Predicting Antarctic Soil Geochemistry using Random Forest &amp; XGBoost</span><span class="m">LeMonte Lab of Environmental Geochemistry, Ongoing</span></span>
+        </a></li>
+        <li><a href="#research/src2026" class="rrow">
+          <img src="research/covers/src2026.jpg" alt="" loading="lazy">
+          <span><span class="label">BYU SRC 2026 &middot; Oral Presentation</span><span class="t">Predicting Antarctic Soil Geochemistry using K-Nearest Neighbors</span><span class="m">LeMonte Lab of Environmental Geochemistry, Ongoing</span></span>
+        </a></li>
+        <li><a href="#research/gsl" class="rrow">
+          <img src="research/covers/gsl.jpg" alt="" loading="lazy">
+          <span><span class="label">BYU SRC 2025 &middot; Oral Presentation</span><span class="t">Assessing Metal Mobilization Risks in the Great Salt Lake</span><span class="m">LeMonte Lab of Environmental Geochemistry, March 2025</span></span>
+        </a></li>
+        <li><a href="#research/birds" class="rrow">
+          <img src="research/covers/birds.jpg" alt="" loading="lazy">
+          <span><span class="label">Paper</span><span class="t">Relationship Between Great Salt Lake Water Levels &amp; Migratory Bird Populations</span><span class="m">AP Research Project, May 2024</span></span>
+        </a></li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== RESEARCH: Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning ===== -->
+  <!-- ===== RESEARCH: gsa ===== -->
   <section class="view" id="view-research-gsa">
     <div class="wrap">
       <a href="#research" class="back">&larr; Research</a>
-      <h1 class="headline">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</h1>
-      <p class="meta">Poster, GSA Connects 2026 &middot; May 2026 to present</p>
-      <p>Presented at the Geological Society of America (GSA) Connects 2026 Annual Meeting, this poster builds on my Winter 2026 SRC work by expanding the original K-Nearest Neighbors model into a comparison of Random Forest and XGBoost across four ice-free regions of Antarctica, the first application of machine learning to soil chemistry in these regions. Using 171 soil samples and 22 spatial predictors from elevation and climate models, I evaluated models with leave-one-location-out cross-validation and generated predictions for ~16,000 unsampled locations. XGBoost outperformed across most targets, with the strongest results for nitrogen-cycling properties.</p>
+      <p class="label">GSA Connects 2026 &middot; Poster</p>
+      <h1 class="headline r-title">Predicting Antarctic Soil Geochemistry using Random Forest &amp; XGBoost</h1>
+      <p class="meta">LeMonte Lab of Environmental Geochemistry, Ongoing</p>
+      <a class="cover" href="research/GSA_2026_Poster.jpg" target="_blank" rel="noopener"><img src="research/covers/gsa.jpg" alt="Cover of Predicting Antarctic Soil Geochemistry using Random Forest &amp; XGBoost"></a>
+      <div class="links"><a href="research/GSA_2026_Poster.jpg" target="_blank" rel="noopener">View full poster</a></div>
+      <div class="stats"><div class="stat"><span class="n">171</span><span class="l">soil samples</span></div><div class="stat"><span class="n">28</span><span class="l">sampling locations</span></div><div class="stat"><span class="n">67</span><span class="l">soil properties modeled</span></div><div class="stat"><span class="n">18</span><span class="l">properties predicted well (R&sup2; &ge; 0.30)</span></div></div>
+      <dl class="facts">
+        <dt>Question</dt><dd>Can machine learning models predict soil geochemistry in places we haven't sampled?</dd>
+        <dt>Approach</dt><dd>Random Forest and XGBoost models learn the link between lab-measured soil chemistry and spatial data (location, elevation, climate, and rock type). Each model was tested by hiding one sampling location at a time and predicting it from the other 27, then applied across the ice-free regions.</dd>
+        <dt>Findings</dt><dd><ul><li>Random Forest and XGBoost outperformed earlier models: 18 of 67 properties reached R&sup2; &ge; 0.30 with XGBoost, compared with 4 using K-Nearest Neighbors.</li><li>Nitrogen isotopes (&delta;<sup>15</sup>N) were the most predictable property, with R&sup2; around 0.66.</li><li>Mineral-bound elements predicted far better than water-soluble salts.</li><li>22.7% of ice-free terrain falls outside the training data, which shows where new samples would help most.</li></ul></dd>
+        <dt>Team</dt><dd>Lily K. Eliason, Rob Ferguson, Byron Adams, Noah Fierer, Joshua J. LeMonte</dd>
+      </dl>
     </div>
   </section>
 
-  <!-- ===== RESEARCH: Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning ===== -->
+  <!-- ===== RESEARCH: src2026 ===== -->
   <section class="view" id="view-research-src2026">
     <div class="wrap">
       <a href="#research" class="back">&larr; Research</a>
-      <h1 class="headline">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</h1>
-      <p class="meta">Oral presentation, BYU Student Research Conference &middot; June 2025 to May 2026</p>
-      <p>Presented at the Winter 2026 BYU Student Research Conference, I developed a predictive spatial model using K-Nearest Neighbors (KNN) to map 58 geochemical targets across Antarctica's ice-free regions. This research demonstrated that lithology is a primary driver of soil chemistry and established spatial predictions for key elements like Titanium and Nitrogen. This approach allows us to understand geochemical controls in remote areas that are traditionally difficult to sample.</p>
+      <p class="label">BYU SRC 2026 &middot; Oral Presentation</p>
+      <h1 class="headline r-title">Predicting Antarctic Soil Geochemistry using K-Nearest Neighbors</h1>
+      <p class="meta">LeMonte Lab of Environmental Geochemistry, Ongoing</p>
+      <a class="cover" href="research/SRC_2026_Antarctica_Slides.pdf" target="_blank" rel="noopener"><img src="research/covers/src2026.jpg" alt="Cover of Predicting Antarctic Soil Geochemistry using K-Nearest Neighbors"></a>
+      <div class="links"><a href="research/SRC_2026_Antarctica_Slides.pdf" target="_blank" rel="noopener">View slides</a></div>
+      <div class="stats"><div class="stat"><span class="n">171</span><span class="l">soil samples</span></div><div class="stat"><span class="n">28</span><span class="l">sampling locations</span></div><div class="stat"><span class="n">58</span><span class="l">geochemical targets</span></div></div>
+      <dl class="facts">
+        <dt>Question</dt><dd>Can a nearest-neighbors model map soil chemistry across Antarctica's ice-free regions, where most soils have never been sampled?</dd>
+        <dt>Approach</dt><dd>K-Nearest Neighbors predicts an unsampled point from the most similar sampled locations, weighted by the environmental factors that shape soil chemistry: rock type, temperature, distance to the coast, elevation, precipitation, and slope.</dd>
+        <dt>Findings</dt><dd><ul><li>Rock type drives what we can predict. It was a main predictor for all four of the best-predicted targets: sodium, nitrogen, titanium, and C:N ratio.</li><li>30 of 58 targets vary at a finer scale than the spatial data can see.</li><li>45 of 58 targets were better predicted by averaging broadly across the region, so soil chemistry changes gradually at a continental scale.</li></ul></dd>
+        <dt>Team</dt><dd>Lily Eliason, Adam Gray, Joshua J. LeMonte</dd>
+      </dl>
     </div>
   </section>
 
-  <!-- ===== RESEARCH: Assessing Sediment Characteristics and Metal Mobilization Risks in the Great Salt Lake ===== -->
+  <!-- ===== RESEARCH: gsl ===== -->
   <section class="view" id="view-research-gsl">
     <div class="wrap">
       <a href="#research" class="back">&larr; Research</a>
-      <h1 class="headline">Assessing Sediment Characteristics and Metal Mobilization Risks in the Great Salt Lake</h1>
-      <p class="meta">Oral presentation, BYU Student Research Conference &middot; January 2025 to March 2025</p>
-      <p>We presented this research at the Winter 2025 BYU Student Research Conference, where we analyzed sediment cores from 17 sites to map the distribution of heavy metals like Arsenic and Copper in the exposed lakebed. By investigating how pH and electrical conductivity influence mobilization, we identified public health risks associated with toxic dust "hot spots". Our work highlights the critical chemical mechanisms behind pollutant behavior in this complex ecosystem.</p>
+      <p class="label">BYU SRC 2025 &middot; Oral Presentation</p>
+      <h1 class="headline r-title">Assessing Metal Mobilization Risks in the Great Salt Lake</h1>
+      <p class="meta">LeMonte Lab of Environmental Geochemistry, March 2025</p>
+      <a class="cover" href="research/SRC_2025_Great_Salt_Lake_Slides.pdf" target="_blank" rel="noopener"><img src="research/covers/gsl.jpg" alt="Cover of Assessing Metal Mobilization Risks in the Great Salt Lake"></a>
+      <div class="links"><a href="research/SRC_2025_Great_Salt_Lake_Slides.pdf" target="_blank" rel="noopener">View slides</a></div>
+      <div class="stats"><div class="stat"><span class="n">17</span><span class="l">sediment core sites</span></div></div>
+      <dl class="facts">
+        <dt>Question</dt><dd>How are metals like arsenic and copper distributed in the Great Salt Lake's exposed lakebed, and what controls whether they move?</dd>
+        <dt>Approach</dt><dd>Sediment cores collected near Saltair were analyzed for metal concentrations, pH, and electrical conductivity at different depths.</dd>
+        <dt>Findings</dt><dd><ul><li>Metal concentrations and environmental conditions varied with depth and across sites.</li><li>pH and electrical conductivity influence how easily metals mobilize.</li><li>Exposed lakebed creates toxic dust "hot spots" that pose a public health risk.</li><li>Next steps include thermodynamic models and more sampling.</li></ul></dd>
+        <dt>Team</dt><dd>Meagan Boden, Lily Eliason, Joshua J. LeMonte</dd>
+      </dl>
     </div>
   </section>
 
-  <!-- ===== RESEARCH: Examining the Relationship Between Hydrological Fluctuations of the Great Salt Lake and Migratory Bird Populations ===== -->
+  <!-- ===== RESEARCH: birds ===== -->
   <section class="view" id="view-research-birds">
     <div class="wrap">
       <a href="#research" class="back">&larr; Research</a>
-      <h1 class="headline">Examining the Relationship Between Hydrological Fluctuations of the Great Salt Lake and Migratory Bird Populations</h1>
-      <p class="meta">AP Research &middot; August 2023 to May 2024</p>
-      <p>I conducted this study as an AP Research project, for which I received a score of 5. I developed a linear regression model to analyze the relationship between Great Salt Lake water levels and migratory bird populations, identifying significant negative correlations across multiple species groups. These findings highlighted a potential shift in the Pacific Flyway ecosystem and underscored the urgent need for informed water management to preserve these critical habitats.</p>
-    </div>
-  </section>
-
-  <!-- ===== RESEARCH: Interactive Antarctic Predictions ===== -->
-  <section class="view" id="view-research-antarctic">
-    <div class="wrap">
-      <a href="#research" class="back">&larr; Research</a>
-      <h1 class="headline">Interactive Antarctic Predictions</h1>
-      <p class="soon">Coming soon.</p>
+      <p class="label">Paper</p>
+      <h1 class="headline r-title">Relationship Between Great Salt Lake Water Levels &amp; Migratory Bird Populations</h1>
+      <p class="meta">AP Research Project, May 2024</p>
+      <a class="cover" href="research/AP_Research_Great_Salt_Lake_Birds.pdf" target="_blank" rel="noopener"><img src="research/covers/birds.jpg" alt="Cover of Relationship Between Great Salt Lake Water Levels &amp; Migratory Bird Populations"></a>
+      <div class="links"><a href="research/AP_Research_Great_Salt_Lake_Birds.pdf" target="_blank" rel="noopener">Read the paper</a></div>
+      <div class="stats"><div class="stat"><span class="n">4</span><span class="l">years of bird counts</span></div><div class="stat"><span class="n">28</span><span class="l">species groups</span></div><div class="stat"><span class="n">6</span><span class="l">with significant relationships</span></div></div>
+      <dl class="facts">
+        <dt>Question</dt><dd>How do changing Great Salt Lake water levels relate to bird populations at the Bear River Migratory Bird Refuge?</dd>
+        <dt>Approach</dt><dd>A multiple linear regression relates bird counts (2020 to 2023) to the lake's long-term water trend and seasonal swings, controlling for weather and a mid-study change in how birds were counted.</dd>
+        <dt>Findings</dt><dd><ul><li>Six species groups showed significant relationships with water level, and all six were negative: counts went up as the lake went down.</li><li>That result differs from earlier studies, which points to a missing variable or a shift in how birds use the lake.</li><li>Received a 5 on the AP Research exam.</li></ul></dd>
+        <dt>Team</dt><dd>Lily Eliason</dd>
+      </dl>
     </div>
   </section>
 
@@ -233,28 +300,32 @@
   <section class="view" id="view-personal">
     <div class="wrap">
       <h1 class="headline">Personal Projects</h1>
+      <p class="group">Data</p>
       <ul class="plist">
-        <li><a href="#personal/drinks"><span class="t">Beverages Wrapped</span></a></li>
-        <li><a href="#personal/spotify"><span class="t">Spotify Streaming Over Time</span></a></li>
+        <li><a href="#personal/drinks"><span class="t">Tracking Everything I Drank for One Year</span></a></li>
+        <li><a href="#personal/spotify"><span class="t">Analyzing My All-Time Spotify Data</span></a></li>
+      </ul>
+      <p class="group">Creative</p>
+      <ul class="plist">
         <li><a href="#personal/film"><span class="t">Film Photography</span></a></li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== PERSONAL: Beverages Wrapped ===== -->
+  <!-- ===== PERSONAL: drinks ===== -->
   <section class="view" id="view-personal-drinks">
     <div class="wrap">
       <a href="#personal" class="back">&larr; Personal Projects</a>
-      <h1 class="headline">Beverages Wrapped</h1>
+      <h1 class="headline">Tracking Everything I Drank for One Year</h1>
       <p class="soon">Coming soon.</p>
     </div>
   </section>
 
-  <!-- ===== PERSONAL: Spotify Streaming Over Time ===== -->
+  <!-- ===== PERSONAL: spotify ===== -->
   <section class="view" id="view-personal-spotify">
     <div class="wrap">
       <a href="#personal" class="back">&larr; Personal Projects</a>
-      <h1 class="headline">Spotify Streaming Over Time</h1>
+      <h1 class="headline">Analyzing My All-Time Spotify Data</h1>
       <p class="soon">Coming soon.</p>
     </div>
   </section>
