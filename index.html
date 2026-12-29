@@ -71,7 +71,6 @@
   /* Every page headline uses the same size */
   .headline { font-weight: 400; font-size: var(--headline); line-height: 1.15; margin-bottom: 36px; }
   p { margin-bottom: 18px; max-width: 720px; }
-  .page-sub { margin-top: -18px; color: var(--muted); }
   .tagline { max-width: none; }
   .tagline { font-size: 1.05rem; white-space: nowrap; }
   @media (max-width: 860px) { .tagline { white-space: normal; } }
@@ -92,8 +91,11 @@
 
   /* Project list */
   .plist { list-style: none; }
-  .plist a { display: block; padding: 10px 0; text-decoration: none; font-size: 1.45rem; transition: color .2s; }
-  .plist a:hover { color: var(--blue); }
+  .plist a { display: block; padding: 12px 0; text-decoration: none; }
+  .plist .t { display: block; font-size: 1.45rem; line-height: 1.3; transition: color .2s; }
+  .plist .m { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+  .plist a:hover .t { color: var(--blue); }
+  .meta { color: var(--muted); margin-top: -18px; margin-bottom: 32px; }
 
   .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 0.95rem; margin-bottom: 36px; transition: color .2s; }
   .back:hover { color: var(--blue); }
@@ -147,8 +149,8 @@
     <a href="#home" class="name">Lily Eliason</a>
     <ul class="menu" id="menu">
       <li><a href="#home" class="tab" data-tab="home">Home</a></li>
-      <li><a href="#projects" class="tab" data-tab="projects">Projects</a></li>
-      <li><a href="#photography" class="tab" data-tab="photography">Photography</a></li>
+      <li><a href="#research" class="tab" data-tab="research">Research</a></li>
+      <li><a href="#personal" class="tab" data-tab="personal">Personal Projects</a></li>
       <li><a href="#contact" class="tab" data-tab="contact">Contact</a></li>
     </ul>
   </div>
@@ -164,41 +166,95 @@
     </div>
   </section>
 
-  <!-- ===== PROJECTS LIST ===== -->
-  <section class="view" id="view-projects">
+  <!-- ===== RESEARCH LIST ===== -->
+  <section class="view" id="view-research">
     <div class="wrap">
-      <h1 class="headline">Projects</h1>
+      <h1 class="headline">Research</h1>
       <ul class="plist">
-        <li><a href="#project/antarctic">Interactive Antarctic Predictions</a></li>
-        <li><a href="#project/spotify">Spotify Streaming Over Time</a></li>
-        <li><a href="#project/drinks">Recording Every Drink I Had in a Year</a></li>
+        <li><a href="#research/gsa"><span class="t">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</span><span class="m">Poster, GSA Connects 2026 &middot; May 2026 to present</span></a></li>
+        <li><a href="#research/src2026"><span class="t">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</span><span class="m">Oral presentation, BYU Student Research Conference &middot; June 2025 to May 2026</span></a></li>
+        <li><a href="#research/gsl"><span class="t">Assessing Sediment Characteristics and Metal Mobilization Risks in the Great Salt Lake</span><span class="m">Oral presentation, BYU Student Research Conference &middot; January 2025 to March 2025</span></a></li>
+        <li><a href="#research/birds"><span class="t">Examining the Relationship Between Hydrological Fluctuations of the Great Salt Lake and Migratory Bird Populations</span><span class="m">AP Research &middot; August 2023 to May 2024</span></a></li>
+        <li><a href="#research/antarctic"><span class="t">Interactive Antarctic Predictions</span></a></li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== PROJECT: Antarctic ===== -->
-  <section class="view" id="view-project-antarctic">
+  <!-- ===== RESEARCH: Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning ===== -->
+  <section class="view" id="view-research-gsa">
     <div class="wrap">
-      <a href="#projects" class="back">&larr; Projects</a>
+      <a href="#research" class="back">&larr; Research</a>
+      <h1 class="headline">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</h1>
+      <p class="meta">Poster, GSA Connects 2026 &middot; May 2026 to present</p>
+      <p>Presented at the Geological Society of America (GSA) Connects 2026 Annual Meeting, this poster builds on my Winter 2026 SRC work by expanding the original K-Nearest Neighbors model into a comparison of Random Forest and XGBoost across four ice-free regions of Antarctica, the first application of machine learning to soil chemistry in these regions. Using 171 soil samples and 22 spatial predictors from elevation and climate models, I evaluated models with leave-one-location-out cross-validation and generated predictions for ~16,000 unsampled locations. XGBoost outperformed across most targets, with the strongest results for nitrogen-cycling properties.</p>
+    </div>
+  </section>
+
+  <!-- ===== RESEARCH: Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning ===== -->
+  <section class="view" id="view-research-src2026">
+    <div class="wrap">
+      <a href="#research" class="back">&larr; Research</a>
+      <h1 class="headline">Modeling Soil Geochemical Variability Across Antarctic Ice-Free Regions Using Machine Learning</h1>
+      <p class="meta">Oral presentation, BYU Student Research Conference &middot; June 2025 to May 2026</p>
+      <p>Presented at the Winter 2026 BYU Student Research Conference, I developed a predictive spatial model using K-Nearest Neighbors (KNN) to map 58 geochemical targets across Antarctica's ice-free regions. This research demonstrated that lithology is a primary driver of soil chemistry and established spatial predictions for key elements like Titanium and Nitrogen. This approach allows us to understand geochemical controls in remote areas that are traditionally difficult to sample.</p>
+    </div>
+  </section>
+
+  <!-- ===== RESEARCH: Assessing Sediment Characteristics and Metal Mobilization Risks in the Great Salt Lake ===== -->
+  <section class="view" id="view-research-gsl">
+    <div class="wrap">
+      <a href="#research" class="back">&larr; Research</a>
+      <h1 class="headline">Assessing Sediment Characteristics and Metal Mobilization Risks in the Great Salt Lake</h1>
+      <p class="meta">Oral presentation, BYU Student Research Conference &middot; January 2025 to March 2025</p>
+      <p>We presented this research at the Winter 2025 BYU Student Research Conference, where we analyzed sediment cores from 17 sites to map the distribution of heavy metals like Arsenic and Copper in the exposed lakebed. By investigating how pH and electrical conductivity influence mobilization, we identified public health risks associated with toxic dust "hot spots". Our work highlights the critical chemical mechanisms behind pollutant behavior in this complex ecosystem.</p>
+    </div>
+  </section>
+
+  <!-- ===== RESEARCH: Examining the Relationship Between Hydrological Fluctuations of the Great Salt Lake and Migratory Bird Populations ===== -->
+  <section class="view" id="view-research-birds">
+    <div class="wrap">
+      <a href="#research" class="back">&larr; Research</a>
+      <h1 class="headline">Examining the Relationship Between Hydrological Fluctuations of the Great Salt Lake and Migratory Bird Populations</h1>
+      <p class="meta">AP Research &middot; August 2023 to May 2024</p>
+      <p>I conducted this study as an AP Research project, for which I received a score of 5. I developed a linear regression model to analyze the relationship between Great Salt Lake water levels and migratory bird populations, identifying significant negative correlations across multiple species groups. These findings highlighted a potential shift in the Pacific Flyway ecosystem and underscored the urgent need for informed water management to preserve these critical habitats.</p>
+    </div>
+  </section>
+
+  <!-- ===== RESEARCH: Interactive Antarctic Predictions ===== -->
+  <section class="view" id="view-research-antarctic">
+    <div class="wrap">
+      <a href="#research" class="back">&larr; Research</a>
       <h1 class="headline">Interactive Antarctic Predictions</h1>
       <p class="soon">Coming soon.</p>
     </div>
   </section>
 
-  <!-- ===== PROJECT: Spotify ===== -->
-  <section class="view" id="view-project-spotify">
+  <!-- ===== PERSONAL PROJECTS LIST ===== -->
+  <section class="view" id="view-personal">
     <div class="wrap">
-      <a href="#projects" class="back">&larr; Projects</a>
-      <h1 class="headline">Spotify Streaming Over Time</h1>
+      <h1 class="headline">Personal Projects</h1>
+      <ul class="plist">
+        <li><a href="#personal/drinks"><span class="t">Beverages Wrapped</span></a></li>
+        <li><a href="#personal/spotify"><span class="t">Spotify Streaming Over Time</span></a></li>
+        <li><a href="#personal/film"><span class="t">Film Photography</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== PERSONAL: Beverages Wrapped ===== -->
+  <section class="view" id="view-personal-drinks">
+    <div class="wrap">
+      <a href="#personal" class="back">&larr; Personal Projects</a>
+      <h1 class="headline">Beverages Wrapped</h1>
       <p class="soon">Coming soon.</p>
     </div>
   </section>
 
-  <!-- ===== PROJECT: Drinks ===== -->
-  <section class="view" id="view-project-drinks">
+  <!-- ===== PERSONAL: Spotify Streaming Over Time ===== -->
+  <section class="view" id="view-personal-spotify">
     <div class="wrap">
-      <a href="#projects" class="back">&larr; Projects</a>
-      <h1 class="headline">Recording Every Drink I Had in a Year</h1>
+      <a href="#personal" class="back">&larr; Personal Projects</a>
+      <h1 class="headline">Spotify Streaming Over Time</h1>
       <p class="soon">Coming soon.</p>
     </div>
   </section>
@@ -208,10 +264,10 @@
        <img src="photo_wall/50_.jpeg" alt="Film photograph" loading="lazy" data-caption="Your caption here"> inside the gallery div.
        Captions: type the caption between the quotes after data-caption. It shows under the photo when it's clicked.
        The wall shuffles into a new random order every time the page loads. -->
-  <section class="view" id="view-photography">
+  <section class="view" id="view-personal-film">
     <div class="wrap">
-      <h1 class="headline">Photography</h1>
-      <p class="page-sub">Sometimes I enjoy doing film photography</p>
+      <a href="#personal" class="back">&larr; Personal Projects</a>
+      <h1 class="headline">Film Photography</h1>
       <div class="gallery">
         <img src="photo_wall/43_.jpeg" alt="Friends on Mont Blanc, June 2025" loading="lazy" data-caption="Friends on Mont Blanc, June 2025">
         <img src="photo_wall/30_.jpeg" alt="Hiking in Vernal, February 2025" loading="lazy" data-caption="Hiking in Vernal, February 2025">
@@ -283,7 +339,7 @@
   function route() {
     const hash = location.hash.slice(1) || 'home';
     let id, tab;
-    if (hash.startsWith('project/')) { id = 'view-project-' + hash.split('/')[1]; tab = 'projects'; }
+    if (hash.includes('/')) { const [sec, slug] = hash.split('/'); id = 'view-' + sec + '-' + slug; tab = sec; }
     else { id = 'view-' + hash; tab = hash; }
     let view = document.getElementById(id);
     if (!view) { view = document.getElementById('view-home'); tab = 'home'; }
