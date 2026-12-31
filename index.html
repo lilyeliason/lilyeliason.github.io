@@ -127,6 +127,9 @@
   .facts li { margin-bottom: 8px; }
   @media (max-width: 720px) { .facts { grid-template-columns: 1fr; gap: 4px; } .facts dd { margin-bottom: 18px; } }
 
+  .r-text { max-width: 760px; margin-top: 48px; }
+  .r-text p { margin-bottom: 22px; }
+
   /* Personal projects group labels */
   .group { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 28px 0 4px; }
 
@@ -229,13 +232,11 @@
       <p class="meta">LeMonte Lab of Environmental Geochemistry, Ongoing</p>
       <a class="cover" href="research/GSA_2026_Poster.jpg" target="_blank" rel="noopener"><img src="research_covers/gsa.jpg" alt="Cover of Predicting Antarctic Soil Geochemistry using Random Forest &amp; XGBoost"></a>
       <div class="links"><a href="research/GSA_2026_Poster.jpg" target="_blank" rel="noopener">View full poster</a></div>
-      <div class="stats"><div class="stat"><span class="n">171</span><span class="l">soil samples</span></div><div class="stat"><span class="n">28</span><span class="l">sampling locations</span></div><div class="stat"><span class="n">67</span><span class="l">soil properties modeled</span></div><div class="stat"><span class="n">18</span><span class="l">properties predicted well (R&sup2; &ge; 0.30)</span></div></div>
-      <dl class="facts">
-        <dt>Question</dt><dd>Can machine learning models predict soil geochemistry in places we haven't sampled?</dd>
-        <dt>Approach</dt><dd>Random Forest and XGBoost models learn the link between lab-measured soil chemistry and spatial data (location, elevation, climate, and rock type). Each model was tested by hiding one sampling location at a time and predicting it from the other 27, then applied across the ice-free regions.</dd>
-        <dt>Findings</dt><dd><ul><li>Random Forest and XGBoost outperformed earlier models: 18 of 67 properties reached R&sup2; &ge; 0.30 with XGBoost, compared with 4 using K-Nearest Neighbors.</li><li>Nitrogen isotopes (&delta;<sup>15</sup>N) were the most predictable property, with R&sup2; around 0.66.</li><li>Mineral-bound elements predicted far better than water-soluble salts.</li><li>22.7% of ice-free terrain falls outside the training data, which shows where new samples would help most.</li></ul></dd>
-        <dt>Team</dt><dd>Lily K. Eliason, Rob Ferguson, Byron Adams, Noah Fierer, Joshua J. LeMonte</dd>
-      </dl>
+      <div class="r-text">
+        <p>Presented at the Geological Society of America (GSA) Connects 2026 Annual Meeting, this poster builds on my Winter 2026 SRC work by expanding the original K-Nearest Neighbors model into a comparison of Random Forest and XGBoost across four ice-free regions of Antarctica, the first application of machine learning to soil chemistry in these regions.</p>
+        <p>Using 171 soil samples and 22 spatial predictors from elevation and climate models, I evaluated models with leave-one-location-out cross-validation and generated predictions for ~16,000 unsampled locations.</p>
+        <p>XGBoost outperformed across most targets, with the strongest results for nitrogen-cycling properties.</p>
+      </div>
     </div>
   </section>
 
@@ -248,13 +249,11 @@
       <p class="meta">LeMonte Lab of Environmental Geochemistry, Ongoing</p>
       <a class="cover" href="research/SRC_2026_Antarctica_Slides.pdf" target="_blank" rel="noopener"><img src="research_covers/src2026.jpg" alt="Cover of Predicting Antarctic Soil Geochemistry using K-Nearest Neighbors"></a>
       <div class="links"><a href="research/SRC_2026_Antarctica_Slides.pdf" target="_blank" rel="noopener">View slides</a></div>
-      <div class="stats"><div class="stat"><span class="n">171</span><span class="l">soil samples</span></div><div class="stat"><span class="n">28</span><span class="l">sampling locations</span></div><div class="stat"><span class="n">58</span><span class="l">geochemical targets</span></div></div>
-      <dl class="facts">
-        <dt>Question</dt><dd>Can a nearest-neighbors model map soil chemistry across Antarctica's ice-free regions, where most soils have never been sampled?</dd>
-        <dt>Approach</dt><dd>K-Nearest Neighbors predicts an unsampled point from the most similar sampled locations, weighted by the environmental factors that shape soil chemistry: rock type, temperature, distance to the coast, elevation, precipitation, and slope.</dd>
-        <dt>Findings</dt><dd><ul><li>Rock type drives what we can predict. It was a main predictor for all four of the best-predicted targets: sodium, nitrogen, titanium, and C:N ratio.</li><li>30 of 58 targets vary at a finer scale than the spatial data can see.</li><li>45 of 58 targets were better predicted by averaging broadly across the region, so soil chemistry changes gradually at a continental scale.</li></ul></dd>
-        <dt>Team</dt><dd>Lily Eliason, Adam Gray, Joshua J. LeMonte</dd>
-      </dl>
+      <div class="r-text">
+        <p>Presented at the Winter 2026 BYU Student Research Conference, I developed a predictive spatial model using K-Nearest Neighbors (KNN) to map 58 geochemical targets across Antarctica's ice-free regions.</p>
+        <p>This research demonstrated that lithology is a primary driver of soil chemistry and established spatial predictions for key elements like Titanium and Nitrogen.</p>
+        <p>This approach allows us to understand geochemical controls in remote areas that are traditionally difficult to sample.</p>
+      </div>
     </div>
   </section>
 
@@ -267,13 +266,11 @@
       <p class="meta">LeMonte Lab of Environmental Geochemistry, March 2025</p>
       <a class="cover" href="research/SRC_2025_Great_Salt_Lake_Slides.pdf" target="_blank" rel="noopener"><img src="research_covers/gsl.jpg" alt="Cover of Assessing Metal Mobilization Risks in the Great Salt Lake"></a>
       <div class="links"><a href="research/SRC_2025_Great_Salt_Lake_Slides.pdf" target="_blank" rel="noopener">View slides</a></div>
-      <div class="stats"><div class="stat"><span class="n">17</span><span class="l">sediment core sites</span></div></div>
-      <dl class="facts">
-        <dt>Question</dt><dd>How are metals like arsenic and copper distributed in the Great Salt Lake's exposed lakebed, and what controls whether they move?</dd>
-        <dt>Approach</dt><dd>Sediment cores collected near Saltair were analyzed for metal concentrations, pH, and electrical conductivity at different depths.</dd>
-        <dt>Findings</dt><dd><ul><li>Metal concentrations and environmental conditions varied with depth and across sites.</li><li>pH and electrical conductivity influence how easily metals mobilize.</li><li>Exposed lakebed creates toxic dust "hot spots" that pose a public health risk.</li><li>Next steps include thermodynamic models and more sampling.</li></ul></dd>
-        <dt>Team</dt><dd>Meagan Boden, Lily Eliason, Joshua J. LeMonte</dd>
-      </dl>
+      <div class="r-text">
+        <p>We presented this research at the Winter 2025 BYU Student Research Conference, where we analyzed sediment cores from 17 sites to map the distribution of heavy metals like Arsenic and Copper in the exposed lakebed.</p>
+        <p>By investigating how pH and electrical conductivity influence mobilization, we identified public health risks associated with toxic dust &quot;hot spots&quot;.</p>
+        <p>Our work highlights the critical chemical mechanisms behind pollutant behavior in this complex ecosystem.</p>
+      </div>
     </div>
   </section>
 
@@ -286,13 +283,10 @@
       <p class="meta">AP Research Project, May 2024</p>
       <a class="cover" href="research/AP_Research_Great_Salt_Lake_Birds.pdf" target="_blank" rel="noopener"><img src="research_covers/birds.jpg" alt="Cover of Relationship Between Great Salt Lake Water Levels &amp; Migratory Bird Populations"></a>
       <div class="links"><a href="research/AP_Research_Great_Salt_Lake_Birds.pdf" target="_blank" rel="noopener">Read the paper</a></div>
-      <div class="stats"><div class="stat"><span class="n">4</span><span class="l">years of bird counts</span></div><div class="stat"><span class="n">28</span><span class="l">species groups</span></div><div class="stat"><span class="n">6</span><span class="l">with significant relationships</span></div></div>
-      <dl class="facts">
-        <dt>Question</dt><dd>How do changing Great Salt Lake water levels relate to bird populations at the Bear River Migratory Bird Refuge?</dd>
-        <dt>Approach</dt><dd>A multiple linear regression relates bird counts (2020 to 2023) to the lake's long-term water trend and seasonal swings, controlling for weather and a mid-study change in how birds were counted.</dd>
-        <dt>Findings</dt><dd><ul><li>Six species groups showed significant relationships with water level, and all six were negative: counts went up as the lake went down.</li><li>That result differs from earlier studies, which points to a missing variable or a shift in how birds use the lake.</li><li>Received a 5 on the AP Research exam.</li></ul></dd>
-        <dt>Team</dt><dd>Lily Eliason</dd>
-      </dl>
+      <div class="r-text">
+        <p>I conducted this study as an AP Research project, for which I received a score of 5. I developed a linear regression model to analyze the relationship between Great Salt Lake water levels and migratory bird populations, identifying significant negative correlations across multiple species groups.</p>
+        <p>These findings highlighted a potential shift in the Pacific Flyway ecosystem and underscored the urgent need for informed water management to preserve these critical habitats.</p>
+      </div>
     </div>
   </section>
 
